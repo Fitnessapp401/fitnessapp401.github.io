@@ -72,7 +72,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
 footer a { color: var(--sub); }
 .small { font-size: 15px; color: var(--sub); }
 
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } html .tt-bar .tt-up svg { animation: none; } }
 
 /* Phones: the top looks like an App Store page (icon and name, the black App Store badge, quick facts, screenshots).
    Computers keep the hero with a QR code. Inside TikTok & co (html.in-app) a slim bar on top says how to download */
@@ -110,5 +110,7 @@ footer a { color: var(--sub); }
   .tt-bar div span { font-size: 13px; color: var(--sub); }
   /* A green arrow pointing up at TikTok's ••• menu, right above it */
   .tt-up { width: 36px; height: 36px; border-radius: 18px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
+  .tt-up svg { animation: tt-nudge 2.2s ease-in-out infinite; } /* the arrow drifts up and back, calmly; the circle stays */
+  @keyframes tt-nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
   .in-app .get-alt { display: block; }
 }
