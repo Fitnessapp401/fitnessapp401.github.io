@@ -1,11 +1,11 @@
 # Destination Health
 
-> Destination Health is a free iPhone workout app for beginners over 35. It builds a simple training plan around the user's week (goals, days per week, minutes per session, home or gym, pain and old injuries) and adjusts the next session after every workout based on how it felt.
+> Destination Health is a free iPhone workout app for beginners. It builds a simple training plan around the user's week (goals, days per week, minutes per session, home or gym, pain and old injuries) and adjusts the next session after every workout based on how it felt.
 
 Key facts:
 - Platform: iPhone (iOS). Not on Android yet.
 - Price: free to download and use.
-- Audience: adults over 35 who are new to training, short on time, or returning after a break.
+- Audience: beginners of any age who are new to training, short on time, or returning after a break.
 - Where you train: at home with no equipment, at home with dumbbells or bands, or at a gym.
 - Every exercise has a picture and three simple tips; a timer with sounds counts down timed moves.
 - After each session the user says if it was too easy, just right or too hard, and if anything hurt; the plan adjusts (harder or easier exercises, more or fewer sets, swaps).
