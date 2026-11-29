@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Lora:wght@600&display=swap">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -199,8 +199,10 @@
 // app directly (itms-apps), fall back to the web link, and show the help box with the copy button
 (function () {
   var ua = navigator.userAgent || '';
-  var inApp = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV/i.test(ua);
   var ios = /iPhone|iPad|iPod/i.test(ua);
+  // Known app browsers by name, plus any iPhone browser inside an app: those leave "Safari/" out of their name
+  // (Safari, Chrome, Firefox and Edge for iPhone all keep it)
+  var inApp = /BytedanceWebview|musical_ly|TikTok|Instagram|FBAN|FBAV|Snapchat|LinkedInApp|Twitter/i.test(ua) || (ios && !/Safari\//.test(ua));
   var help = document.querySelector('.tt');
   if (inApp && help) { help.hidden = false; document.documentElement.classList.add('in-app'); }
   document.querySelectorAll('.js-store').forEach(function (a) {

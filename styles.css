@@ -111,7 +111,7 @@ footer a { color: var(--sub); }
   .tt-point b { letter-spacing: 1px; }
   .tt-arrow { font-size: 20px; line-height: 1; }
   @keyframes ttbounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-  .in-app .top { padding-right: 120px; }
+  .in-app .nav { display: none; } /* room for the "Tap •••" pointer; FAQ and Support stay in the footer */
   .hero { padding-block: 24px 32px; background: none; }
   .hero .btn, .hero .btn-note, .hero .phone, .qr { display: none; }
 }
