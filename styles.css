@@ -80,9 +80,12 @@ footer a { color: var(--sub); }
 .qr img { border-radius: 12px; background: #fff; padding: 6px; border: 1px solid var(--line); }
 .qr p { margin: 0; font-size: 15px; color: var(--sub); max-width: 15em; line-height: 1.45; }
 @media (max-width: 760px) {
-  .get { display: block; text-align: center; padding: 28px 20px 12px; background: linear-gradient(180deg, var(--hero), var(--bg)); }
+  .get { display: flex; flex-direction: column; text-align: center; padding: 24px 20px 12px; background: linear-gradient(180deg, var(--hero), var(--bg)); }
+  /* Inside TikTok & co: the button and the help come first, the screenshots move to the end (Safari keeps them above the button) */
+  .in-app .get-shots { order: 5; margin: 30px 0 8px; }
+  .in-app .get-btn { margin-top: 22px; }
   .get-icon { display: block; margin: 0 auto; width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 24px rgba(16, 32, 29, .18); }
-  .get-name { font-size: 26px; font-weight: 800; margin: 14px 0 0; line-height: 1.2; }
+  .get-name { font-size: 28px; font-weight: 800; margin: 0; line-height: 1.2; }
   .get-sub { font-size: 15px; color: var(--sub); margin: 4px 0 0; }
   .get-shots { display: flex; justify-content: center; gap: 12px; margin: 22px 0 24px; }
   .get-shots img { width: 40%; max-width: 160px; height: auto; border-radius: 20px; box-shadow: 0 16px 36px rgba(16, 32, 29, .22); }
