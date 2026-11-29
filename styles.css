@@ -107,7 +107,8 @@ footer a { color: var(--sub); }
   .tt-bar img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
   .tt-bar div { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
   .tt-bar b { font-size: 14px; }
-  .tt-bar span { font-size: 13px; color: var(--sub); }
-  .tt-get { height: 32px; padding: 0 16px; border-radius: 16px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; display: flex; align-items: center; }
+  .tt-bar div span { font-size: 13px; color: var(--sub); }
+  /* A green arrow pointing up at TikTok's ••• menu, right above it */
+  .tt-up { width: 36px; height: 36px; border-radius: 18px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
   .in-app .get-alt { display: block; }
 }
