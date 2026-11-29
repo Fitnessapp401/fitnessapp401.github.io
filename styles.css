@@ -73,3 +73,26 @@ footer a { color: var(--sub); }
 .small { font-size: 15px; color: var(--sub); }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } }
+
+/* Phones: the "get the app" block first (D5); the hero keeps its text but drops its own button and picture */
+.get { display: none; }
+.qr { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
+.qr img { border-radius: 12px; background: #fff; padding: 6px; border: 1px solid var(--line); }
+.qr p { margin: 0; font-size: 15px; color: var(--sub); max-width: 15em; line-height: 1.45; }
+@media (max-width: 760px) {
+  .get { display: block; text-align: center; padding: 28px 20px 12px; background: linear-gradient(180deg, var(--hero), var(--bg)); }
+  .get-icon { display: block; margin: 0 auto; width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 24px rgba(16, 32, 29, .18); }
+  .get-name { font-size: 26px; font-weight: 800; margin: 14px 0 0; line-height: 1.2; }
+  .get-sub { font-size: 15px; color: var(--sub); margin: 4px 0 0; }
+  .get-shots { display: flex; justify-content: center; gap: 12px; margin: 22px 0 24px; }
+  .get-shots img { width: 40%; max-width: 160px; height: auto; border-radius: 20px; box-shadow: 0 16px 36px rgba(16, 32, 29, .22); }
+  .get-shots img:first-child { transform: rotate(-4deg); }
+  .get-shots img:last-child { transform: rotate(4deg); }
+  .get-btn { display: flex; width: 100%; height: 60px; background: var(--text); color: var(--bg); font-size: 18px; font-weight: 800; border-radius: 16px; }
+  .get-help { text-align: left; margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; }
+  .get-help p { margin: 6px 0 0; font-size: 15px; color: var(--sub); line-height: 1.5; }
+  .get-help .get-help-title { margin: 0; font-size: 16px; font-weight: 800; color: var(--text); }
+  .copy { font: inherit; font-weight: 800; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 10px; padding: 3px 10px; margin-left: 4px; cursor: pointer; }
+  .hero { padding-block: 24px 32px; background: none; }
+  .hero .btn, .hero .btn-note, .hero .phone, .qr { display: none; }
+}
