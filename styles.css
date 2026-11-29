@@ -70,6 +70,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; margin-top
 footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
 footer a { color: var(--sub); }
+footer .mail { color: var(--accent); font-weight: 700; text-decoration: none; }
 .small { font-size: 15px; color: var(--sub); }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } html .tt-bar .tt-up svg { animation: none; } }
@@ -109,8 +110,8 @@ footer a { color: var(--sub); }
   .tt-bar b { font-size: 14px; }
   .tt-bar div span { font-size: 13px; color: var(--sub); }
   /* A green arrow pointing up at TikTok's ••• menu, right above it */
-  .tt-up { width: 36px; height: 36px; border-radius: 18px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; flex: none; }
-  .tt-up svg { animation: tt-nudge 2.2s ease-in-out infinite; } /* the arrow drifts up and back, calmly; the circle stays */
-  @keyframes tt-nudge { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-4px); } }
+  .tt-up { width: 36px; height: 40px; color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+  .tt-up svg { width: 28px; height: 28px; animation: tt-nudge 1.3s ease-in-out infinite; } /* a green arrow that keeps pointing up at ••• */
+  @keyframes tt-nudge { 0%, 100% { transform: translateY(2px); } 50% { transform: translateY(-7px); } }
   .in-app .get-alt { display: block; }
 }
