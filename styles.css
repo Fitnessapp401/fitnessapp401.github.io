@@ -72,49 +72,42 @@ footer nav { display: flex; flex-wrap: wrap; gap: 16px; }
 footer a { color: var(--sub); }
 .small { font-size: 15px; color: var(--sub); }
 
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } .tt-point { animation: none; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; transition: none !important; } }
 
-/* Phones: the "get the app" block first (D5); the hero keeps its text but drops its own button and picture */
-.get { display: none; }
+/* Phones: the top looks like an App Store page (icon and name, the black App Store badge, quick facts, screenshots).
+   Computers keep the hero with a QR code. Inside TikTok & co (html.in-app) a slim bar on top says how to download */
+.get, .tt-bar { display: none; }
 .qr { display: flex; align-items: center; gap: 14px; margin-top: 22px; }
 .qr img { border-radius: 12px; background: #fff; padding: 6px; border: 1px solid var(--line); }
 .qr p { margin: 0; font-size: 15px; color: var(--sub); max-width: 15em; line-height: 1.45; }
 @media (max-width: 760px) {
-  .get { display: flex; flex-direction: column; text-align: center; padding: 24px 20px 12px; background: linear-gradient(180deg, var(--hero), var(--bg)); }
-  /* Inside TikTok & co: the button and the help come first, the screenshots move to the end (Safari keeps them above the button) */
-  .in-app .get-shots { order: 5; margin: 30px 0 8px; }
-  .in-app .get-btn { margin-top: 22px; }
-  .get-icon { display: block; margin: 0 auto; width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 24px rgba(16, 32, 29, .18); }
-  .get-name { font-size: 28px; font-weight: 800; margin: 0; line-height: 1.2; }
-  .get-sub { font-size: 15px; color: var(--sub); margin: 4px 0 0; }
-  .get-shots { display: flex; justify-content: center; gap: 12px; margin: 22px 0 24px; }
-  .get-shots img { width: 40%; max-width: 160px; height: auto; border-radius: 20px; box-shadow: 0 16px 36px rgba(16, 32, 29, .22); }
-  .get-shots img:first-child { transform: rotate(-4deg); }
-  .get-shots img:last-child { transform: rotate(4deg); }
-  .get-btn { display: flex; width: 100%; height: 60px; background: var(--text); color: var(--bg); font-size: 18px; font-weight: 800; border-radius: 16px; }
-  /* Inside TikTok & co: big, numbered, impossible to miss */
-  .tt { text-align: left; margin-top: 26px; }
-  .tt-title { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2; text-align: center; color: var(--text); }
-  .tt-sub { margin: 4px 0 16px; font-size: 17px; color: var(--sub); text-align: center; }
-  .tt-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .tt-steps li { display: flex; gap: 14px; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 16px; font-size: 18px; line-height: 1.4; color: var(--sub); }
-  .tt-steps b { color: var(--text); font-size: 19px; }
-  .tt-n { flex: none; width: 44px; height: 44px; border-radius: 22px; background: var(--accent); color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
-  .tt-dots { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 8px; padding: 0 8px; letter-spacing: 1px; }
-  .tt-menu { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 16px; font-weight: 700; color: var(--text); box-shadow: 0 4px 12px rgba(16, 32, 29, .12); }
-  .tt-mini { display: inline-block; margin-top: 8px; background: var(--text); color: var(--bg); border-radius: 10px; padding: 6px 12px; font-size: 14px; font-weight: 800; }
-  .tt-or { display: flex; align-items: center; gap: 12px; margin: 22px 0 16px; color: var(--sub); font-size: 15px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-  .tt-or::before, .tt-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .tt-search { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 60px; padding: 8px 16px; border-radius: 16px; background: var(--accent); color: #fff; font-size: 18px; font-weight: 800; text-decoration: none; line-height: 1.3; }
-  .tt-copy { display: block; width: 100%; min-height: 56px; margin-top: 10px; border-radius: 16px; border: 2px solid var(--accent); background: var(--card); color: var(--accent); font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; }
-  .tt-copy.done { background: var(--accent-soft); }
-  .tt-copy-note { margin: 8px 0 0; font-size: 15px; color: var(--sub); text-align: center; }
-  /* A bouncing pointer at the top right, right under TikTok's ••• button */
-  .tt-point { position: fixed; top: 8px; right: 10px; z-index: 50; display: flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; border-radius: 16px; padding: 8px 12px; font-size: 16px; font-weight: 800; box-shadow: 0 8px 20px rgba(16, 32, 29, .25); animation: ttbounce 1.2s ease-in-out infinite; }
-  .tt-point b { letter-spacing: 1px; }
-  .tt-arrow { font-size: 20px; line-height: 1; }
-  @keyframes ttbounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-  .in-app .nav { display: none; } /* room for the "Tap •••" pointer; FAQ and Support stay in the footer */
+  .get { display: block; padding: 44px 20px 20px; background: var(--card); }
+  .get-head { display: flex; align-items: center; gap: 18px; }
+  .get-icon { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); flex: none; }
+  .get-name { font-size: 23px; font-weight: 800; margin: 0; line-height: 1.2; }
+  .get-sub { font-size: 15px; color: var(--sub); margin: 6px 0 0; }
+  .badge { display: flex; align-items: center; justify-content: center; gap: 10px; height: 62px; margin-top: 38px; border-radius: 14px; background: #000; color: #fff; text-decoration: none; }
+  .badge span { display: flex; flex-direction: column; line-height: 1.05; font-size: 23px; font-weight: 600; letter-spacing: -.3px; }
+  .badge small { font-size: 11px; font-weight: 500; letter-spacing: 0; }
+  .get-facts { display: flex; margin: 40px 0 0; padding: 20px 0; border-block: 1px solid var(--line); text-align: center; }
+  .get-facts div { flex: 1; }
+  .get-facts div + div { border-left: 1px solid var(--line); }
+  .get-facts dt { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--sub); }
+  .get-facts dd { margin: 4px 0 0; font-size: 18px; font-weight: 800; }
+  .get-shots { display: flex; gap: 14px; margin: 40px -20px 0 0; padding-right: 20px; overflow-x: auto; scrollbar-width: none; }
+  .get-shots::-webkit-scrollbar { display: none; }
+  .get-shots img { flex: none; width: 150px; height: auto; border-radius: 20px; border: 1px solid var(--line); }
+  .get-alt { display: none; margin: 32px 0 8px; font-size: 15px; color: var(--sub); line-height: 1.5; }
+  .copy { font: inherit; font-weight: 800; color: var(--accent); background: var(--accent-soft); border: 0; border-radius: 10px; padding: 3px 10px; margin-left: 2px; cursor: pointer; }
   .hero { padding-block: 24px 32px; background: none; }
   .hero .btn, .hero .btn-note, .hero .phone, .qr { display: none; }
+  /* Inside TikTok & co: the slim bar replaces the site header; the "can't open it?" line shows */
+  .in-app .tt-bar { display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; background: var(--card); padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  .in-app .top { display: none; }
+  .tt-bar img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+  .tt-bar div { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+  .tt-bar b { font-size: 14px; }
+  .tt-bar span { font-size: 13px; color: var(--sub); }
+  .tt-get { height: 32px; padding: 0 16px; border-radius: 16px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; display: flex; align-items: center; }
+  .in-app .get-alt { display: block; }
 }
